@@ -32,9 +32,8 @@ export const PLANS: Plan[] = [
   },
 ];
 
-/** TODO: ضع هنا اسم حسابك ورقمك على انستاباي لتحصيل مدفوعاتك */
 export const INSTAPAY = {
-  handle: 'your-instapay-handle',
-  display: 'صاحب التطبيق',
+  handle: 'zakaria.ahmed.zakaria',
+  display: 'زكريا أحمد زكريا',
   bankHint: 'أحوّل المبلغ على هذا العنوان في انستاباي ثم اكتب بيانات التحويل',
 };

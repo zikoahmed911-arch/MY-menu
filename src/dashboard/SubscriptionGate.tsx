@@ -147,7 +147,7 @@ export default function SubscriptionGate() {
               حوّل {selected?.price.toLocaleString('ar-EG')} ج.م عبر انستاباي على:
             </div>
             <p dir="ltr" className="mt-2 select-all rounded-lg bg-white px-3 py-2 text-center font-mono text-lg font-bold tracking-wider ring-1 ring-gray-200">
-              {Zaharia.ahmed.zakaria}
+              {INSTAPAY.handle}
             </p>
             <p className="mt-2 text-xs leading-relaxed text-gray-500">{INSTAPAY.bankHint}</p>
           </div>
