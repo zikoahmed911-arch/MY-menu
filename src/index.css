@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #0d9488;
+  --brand-dark: #0f766e;
+  --brand-light: #ccfbf1;
+}
+
+html {
+  font-family: 'Cairo', system-ui, sans-serif;
+}
+
+body {
+  @apply bg-gray-50 text-gray-900 antialiased;
+}
+
+.btn-brand {
+  @apply text-white font-semibold rounded-xl transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98];
+  background-color: var(--brand);
+}
+.btn-brand:hover {
+  background-color: var(--brand-dark);
+}
+
+.btn-outline {
+  @apply border-2 rounded-xl font-semibold transition-colors duration-200;
+  border-color: var(--brand);
+  color: var(--brand);
+  background: transparent;
+}
+.btn-outline:hover {
+  background: var(--brand-light);
+}
+
+.field {
+  @apply w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm outline-none transition-all duration-200 placeholder:text-gray-400 focus:border-gray-400;
+}
+.field:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 15%, transparent);
+}
+
+.card {
+  @apply rounded-2xl bg-white shadow-sm ring-1 ring-gray-100;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeUp 0.4s ease-out both;
+}
