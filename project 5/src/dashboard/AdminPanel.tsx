@@ -92,8 +92,16 @@ export default function AdminPanel() {
       <div className="mx-auto max-w-lg space-y-4 p-6 text-center">
         <ShieldCheck className="mx-auto h-12 w-12 text-gray-300" />
         <p className="text-sm text-gray-500">هذه اللوحة مخصصة لمالك التطبيق فقط.</p>
+        <p className="text-xs text-gray-400">أول حساب يفعّل الإدارة يصبح مالك التطبيق.</p>
         <button
-          onClick={() => supabase.rpc('claim_admin_if_first')}
+          onClick={async () => {
+            const { data, error: rpcErr } = await supabase.rpc('claim_admin_if_first');
+            if (rpcErr || !data) {
+              window.alert('تم بالفعل تعيين مالك للتطبيق. هذا الحساب ليس أدمن.');
+              return;
+            }
+            await load();
+          }}
           className="btn-outline mx-auto px-6 py-2 text-sm"
         >
           أنا مالك التطبيق (تفعيل الإدارة)
