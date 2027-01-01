@@ -29,6 +29,7 @@ export default function AdminPanel() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [requests, setRequests] = useState<SubRequest[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [claiming, setClaiming] = useState(false);
 
   async function load() {
     setError(null);
@@ -93,10 +94,21 @@ export default function AdminPanel() {
         <ShieldCheck className="mx-auto h-12 w-12 text-gray-300" />
         <p className="text-sm text-gray-500">هذه اللوحة مخصصة لمالك التطبيق فقط.</p>
         <button
-          onClick={() => supabase.rpc('claim_admin_if_first')}
-          className="btn-outline mx-auto px-6 py-2 text-sm"
+          onClick={async () => {
+            setClaiming(true);
+            setError(null);
+            const { error: rpcErr } = await supabase.rpc('claim_admin_if_first');
+            if (rpcErr) {
+              setError('تعذر تفعيل الإدارة. يجب أن تكون أول حساب مسجل في التطبيق.');
+            } else {
+              await load();
+            }
+            setClaiming(false);
+          }}
+          disabled={claiming}
+          className="btn-outline mx-auto px-6 py-2 text-sm disabled:opacity-60"
         >
-          أنا مالك التطبيق (تفعيل الإدارة)
+          {claiming ? 'جارٍ التفعيل...' : 'أنا مالك التطبيق (تفعيل الإدارة)'}
         </button>
         {error && <ErrorBox message={error} />}
       </div>
